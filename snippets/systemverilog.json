@@ -1,0 +1,117 @@
+{
+  "SV module": {
+    "prefix": "svmod",
+    "body": [
+      "module ${1:name} (",
+      "  input  logic ${2:clk},",
+      "  input  logic ${3:rst_n},",
+      "  output logic ${4:out}",
+      ");",
+      "",
+      "  $0",
+      "",
+      "endmodule : ${1:name}"
+    ],
+    "description": "SystemVerilog module skeleton"
+  },
+  "SV parameterized module": {
+    "prefix": "svmodp",
+    "body": [
+      "module ${1:name} #(",
+      "  parameter int ${2:WIDTH} = 32",
+      ") (",
+      "  input  logic                 ${3:clk},",
+      "  input  logic                 ${4:rst_n},",
+      "  input  logic [${2:WIDTH}-1:0] ${5:a},",
+      "  output logic [${2:WIDTH}-1:0] ${6:y}",
+      ");",
+      "",
+      "  $0",
+      "",
+      "endmodule : ${1:name}"
+    ],
+    "description": "Parameterized SystemVerilog module skeleton"
+  },
+  "SV always_ff": {
+    "prefix": "svff",
+    "body": [
+      "always_ff @(posedge ${1:clk} or negedge ${2:rst_n}) begin",
+      "  if (!${2:rst_n}) begin",
+      "    ${3:q} <= '0;",
+      "  end else begin",
+      "    $0",
+      "  end",
+      "end"
+    ],
+    "description": "Clocked process with async active-low reset"
+  },
+  "SV always_comb": {
+    "prefix": "svcomb",
+    "body": [
+      "always_comb begin",
+      "  $0",
+      "end"
+    ],
+    "description": "Combinational process"
+  },
+  "SV interface": {
+    "prefix": "svintf",
+    "body": [
+      "interface ${1:name} #(",
+      "  parameter int ${2:WIDTH} = 32",
+      ") (",
+      "  input logic ${3:clk}",
+      ");",
+      "",
+      "  logic [${2:WIDTH}-1:0] ${4:data};",
+      "  $0",
+      "",
+      "endinterface : ${1:name}"
+    ],
+    "description": "SystemVerilog interface skeleton"
+  },
+  "SV package": {
+    "prefix": "svpkg",
+    "body": [
+      "package ${1:name};",
+      "",
+      "  $0",
+      "",
+      "endpackage : ${1:name}"
+    ],
+    "description": "SystemVerilog package skeleton"
+  },
+  "SV struct typedef": {
+    "prefix": "svstruct",
+    "body": [
+      "typedef struct packed {",
+      "  $0",
+      "} ${1:name}_t;"
+    ],
+    "description": "Packed struct typedef"
+  },
+  "SV concurrent assertion": {
+    "prefix": "svassert",
+    "body": [
+      "assert property (@(posedge ${1:clk}) disable iff (!${2:rst_n}) ${3:expr})",
+      "  else $error(\"${4:assertion failed}\");",
+      "$0"
+    ],
+    "description": "Concurrent assertion with error action"
+  },
+  "SV MAC / PE": {
+    "prefix": "svpe",
+    "body": [
+      "// ${1:PE}: multiply-accumulate",
+      "always_ff @(posedge ${2:clk} or negedge ${3:rst_n}) begin",
+      "  if (!${3:rst_n}) begin",
+      "    ${4:acc} <= '0;",
+      "  end else if (${5:valid_in}) begin",
+      "    ${4:acc} <= ${4:acc} + (${6:a} * ${7:b});",
+      "  end",
+      "end",
+      "$0"
+    ],
+    "description": "Multiply-accumulate processing element"
+  }
+}
