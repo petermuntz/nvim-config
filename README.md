@@ -4,10 +4,10 @@ My personal Neovim configuration (Lua).
 
 ## Contents
 
-- `init.lua` — main configuration
-- `after/ftplugin/` — filetype-specific settings (SystemVerilog/Verilog)
-- `snippets/` — custom snippets
-- `lazy-lock.json` — plugin lockfile (lazy.nvim)
+- `init.lua` - main configuration
+- `after/ftplugin/` - filetype-specific settings (SystemVerilog/Verilog)
+- `snippets/` - custom snippets
+- `lazy-lock.json` - plugin lockfile (lazy.nvim)
 
 ## Usage
 
